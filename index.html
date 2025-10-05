@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Recursos de ayuda en salud mental</title>
+  <style>
+    :root{--accent:#2563eb;--bg:#f7fafc;--card:#ffffff;--muted:#6b7280}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0;background:var(--bg);color:#0f172a}
+    header{background:linear-gradient(90deg,var(--accent),#7c3aed);color:white;padding:2rem 1rem}
+    .container{max-width:1100px;margin:0 auto;padding:1rem}
+    h1{margin:0;font-size:1.5rem}
+    p.lead{margin:.5rem 0 0;color:rgba(255,255,255,.9)}
+
+    /* Search / controls */
+    .controls{display:flex;gap:.5rem;margin:1rem 0;flex-wrap:wrap}
+    .controls input{flex:1;padding:.6rem .8rem;border-radius:8px;border:1px solid #e6eef8}
+    .controls select, .controls button{padding:.6rem .8rem;border-radius:8px;border:1px solid #e6eef8;background:white}
+
+    /* Table card */
+    .card{background:var(--card);border-radius:12px;padding:1rem;box-shadow:0 6px 18px rgba(15,23,42,0.06);}
+    table{width:100%;border-collapse:collapse}
+    thead{background:#f1f5f9}
+    th,td{padding:.75rem .5rem;text-align:left;border-bottom:1px solid #eef2f7;font-size:.95rem}
+    th{font-weight:600;color:#0f172a}
+    td .muted{color:var(--muted);font-size:.85rem}
+
+    /* Responsive: convert rows to cards on small screens */
+    @media (max-width:760px){
+      table, thead, tbody, th, td, tr{display:block}
+      thead{display:none}
+      tr{margin-bottom:.75rem;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,1),rgba(250,250,250,1));box-shadow:0 4px 12px rgba(15,23,42,0.04)}
+      td{border-bottom:none;padding:.6rem .75rem}
+      td[data-label]{display:flex;justify-content:space-between}
+      td[data-label]::before{content:attr(data-label);font-weight:600;color:var(--muted);margin-right:.5rem}
+    }
+
+    /* Buttons */
+    .btn{display:inline-block;padding:.4rem .6rem;border-radius:8px;border:none;background:var(--accent);color:white;text-decoration:none;font-size:.9rem}
+    .btn.secondary{background:#e6eef8;color:var(--accent)}
+
+    footer{max-width:1100px;margin:1.25rem auto;padding:1rem;color:var(--muted);font-size:.9rem}
+    a.link{color:var(--accent);text-decoration:none}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Recursos y números de ayuda en salud mental</h1>
+      <p class="lead">Teléfonos, programas y organizaciones con apoyo 24/7. Si estás en peligro, llama a emergencias locales inmediatamente.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section style="margin-top:1rem">
+      <div class="controls">
+        <input id="search" placeholder="Buscar por país, servicio, tipo (ej. México, 988, Samaritans)" />
+        <select id="filter">
+          <option value="all">Todos los tipos</option>
+          <option value="government">Gobierno</option>
+          <option value="ngo">ONG / Privado</option>
+          <option value="international">Internacional</option>
+        </select>
+        <button id="reset" class="btn secondary">Restablecer</button>
+      </div>
+
+      <div class="card">
+        <table id="resources">
+          <thead>
+            <tr>
+              <th>Región / País</th>
+              <th>Servicio</th>
+              <th>Teléfono</th>
+              <th>Chat / Web</th>
+              <th>Tipo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-type="government">
+              <td data-label="Región">México</td>
+              <td data-label="Servicio">Línea de la Vida (apoyo emocional 24/7)</td>
+              <td data-label="Teléfono"><a class="link" href="tel:+528009112000">800 911 2000</a></td>
+              <td data-label="Chat / Web"><a class="link" href="https://findahelpline.com/countries/mx/topics/suicidal-thoughts" target="_blank" rel="noopener">Información y enlaces</a></td>
+              <td data-label="Tipo">Gobierno / Nacional</td>
+            </tr>
+
+            <tr data-type="ngo">
+              <td data-label="Región">México (Ciudad de México)</td>
+              <td data-label="Servicio">SAPTEL - apoyo psicológico y orientación</td>
+              <td data-label="Teléfono"><a class="link" href="tel:+525552598121">55 5259 8121</a></td>
+              <td data-label="Chat / Web"><a class="link" href="https://saptel.org.mx" target="_blank" rel="noopener">saptel.org.mx</a></td>
+              <td data-label="Tipo">ONG / Local</td>
+            </tr>
+
+            <tr data-type="ngo">
+              <td data-label="Región">México (Consejo Ciudadano CDMX)</td>
+              <td data-label="Servicio">Consejo Ciudadano — orientación y apoyo</td>
+              <td data-label="Teléfono"><a class="link" href="tel:+525555335533">55 5533 5533</a></td>
+              <td data-label="Chat / Web"><a class="link" href="https://consejociudadanomx.org" target="_blank" rel="noopener">consejociudadanomx.org</a></td>
+              <td data-label="Tipo">ONG / Local</td>
+            </tr>
+
+            <tr data-type="government">
+                <td data-label="Región">México (Yucatán)</td>
+                <td data-label="Servicio">Línea de Orientación y Apoyo Emocional</td>
+                <td data-label="Teléfono"><a class="link" href="tel:+528001088000">800 108 8000</a></td>
+                <td data-label="Chat / Web"><a class="link" href="https://www.yucatan.com.mx/merida/2020/04/29/yucatan-ya-cuenta-con-linea-gratuita-de-orientacion-y-apoyo-emocional.html" target="_blank" rel="noopener">Ver información</a></td>
+                <td data-label="Tipo">Gobierno / Estatal</td>
+              </tr>
+              
+              <tr data-type="government">
+                <td data-label="Región">México (Yucatán)</td>
+                <td data-label="Servicio">UNEME-CECOSAMA — Centros Comunitarios de Salud Mental y Adicciones</td>
+                <td data-label="Teléfono"><a class="link" href="tel:+528001088000">800 108 8000</a></td>
+                <td data-label="Chat / Web"><a class="link" href="https://www.poresto.net/yucatan/2025/2/9/centros-comunitarios-de-salud-mental-y-adicciones-en-yucatan-ubica-los-modulos-de-atencion-gratuita.html" target="_blank" rel="noopener">Ubicar módulos</a></td>
+                <td data-label="Tipo">Gobierno / Estatal</td>
+            </tr>
+            <tr data-type="government">
+                <td data-label="Región">México (Yucatán, Mérida)</td>
+                <td data-label="Servicio">Centro Municipal de Apoyo a la Salud Mental “Alma Nova”</td>
+                <td data-label="Teléfono"><a class="link" href="tel:+529999420000">999 942 00 00 ext. 86900</a></td>
+                <td data-label="Chat / Web"><a class="link" href="mailto:psicologia@merida.gob.mx" target="_blank" rel="noopener">Contactar por correo</a></td>
+                <td data-label="Tipo">Gobierno / Municipal</td>
+              </tr>
+              
+              <tr data-type="government">
+                <td data-label="Región">México (Yucatán)</td>
+                <td data-label="Servicio">DIF Yucatán — Servicio de Atención Psicológica</td>
+                <td data-label="Teléfono"><a class="link" href="tel:+529999279082">999 927 90 82</a></td>
+                <td data-label="Chat / Web"><a class="link" href="mailto:daif.dif@yucatan.gob.mx" target="_blank" rel="noopener">daif.dif@yucatan.gob.mx</a></td>
+                <td data-label="Tipo">Gobierno / Estatal</td>
+              </tr>
+              
+
+           
+
+            <tr data-type="international">
+              <td data-label="Región">Global</td>
+              <td data-label="Servicio">Befrienders Worldwide — directorio de centros de ayuda</td>
+              <td data-label="Teléfono">—</td>
+              <td data-label="Chat / Web"><a class="link" href="https://befrienders.org" target="_blank" rel="noopener">befrienders.org</a></td>
+              <td data-label="Tipo">Internacional / ONG</td>
+            </tr>
+
+            <tr data-type="international">
+              <td data-label="Región">Recursos generales</td>
+              <td data-label="Servicio">HelpGuide / directorios y guías</td>
+              <td data-label="Teléfono">—</td>
+              <td data-label="Chat / Web"><a class="link" href="https://www.helpguide.org/" target="_blank" rel="noopener">helpguide.org</a></td>
+              <td data-label="Tipo">Información</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      
+    </section>
+  </main>
+
+  <footer>
+    Hecho con ❤️ — información para ayudar en crisis. Si se trata de una emergencia, llama a los servicios locales inmediatamente. Recuerda pedir ayuda es un acto de amor propio
+  </footer>
+
+  <script>
+    // Simple client-side search + filter
+    const search = document.getElementById('search');
+    const filter = document.getElementById('filter');
+    const reset = document.getElementById('reset');
+    const rows = Array.from(document.querySelectorAll('tbody tr'));
+
+    function applyFilters(){
+      const q = search.value.trim().toLowerCase();
+      const f = filter.value;
+      rows.forEach(r=>{
+        const text = r.textContent.toLowerCase();
+        const type = r.getAttribute('data-type');
+        const matchesQ = q === '' || text.includes(q);
+        const matchesF = f === 'all' || type === f;
+        r.style.display = (matchesQ && matchesF) ? '' : 'none';
+      });
+    }
+
+    search.addEventListener('input', applyFilters);
+    filter.addEventListener('change', applyFilters);
+    reset.addEventListener('click', ()=>{search.value='';filter.value='all';applyFilters();});
+  </script>
+</body>
+</html>
